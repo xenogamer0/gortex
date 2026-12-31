@@ -177,7 +177,7 @@ func TestCheckoutCoordinatorHealsAnIndexGitWritesAfterItsStart(t *testing.T) {
 }
 
 // Another attempt than the first leaves an index alone that git wrote a moment
-// ago: the refresh would hold its lock when the next git command wants it.
+// ago: the next git command there would write it again during the refresh.
 func TestRacyIndexRetryLeavesAFreshIndexAlone(t *testing.T) {
 	f := newCoordinatorFixture(t)
 	index := racifyWorktreeIndex(t, f)

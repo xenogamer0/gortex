@@ -194,7 +194,7 @@ func TestIndexRefreshGraceIsBoundedWhenChildIgnoresTerminate(t *testing.T) {
 	withFakeGit(t, "trap '' TERM\necho ready > \"$GITCMD_REFRESH_READY\"\nwhile :; do :; done\n")
 	ctx, cancel := context.WithCancel(t.Context())
 	done := make(chan error, 1)
-	go func() { _, err := RunIndexRefresh(ctx, "", "update-index", "-q", "--refresh"); done <- err }()
+	go func() { _, err := RunIndexRefresh(ctx, "", nil, "update-index", "-q", "--refresh"); done <- err }()
 	joined := false
 	t.Cleanup(func() {
 		cancel()

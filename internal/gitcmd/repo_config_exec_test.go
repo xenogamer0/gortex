@@ -53,7 +53,7 @@ func TestRunNeverExecutesRepositoryConfiguredPrograms(t *testing.T) {
 			repo.Reset(t)
 			repo.Dirty(t)
 			if tc.refresh {
-				_, _ = RunIndexRefresh(context.Background(), repo.Dir, tc.args...)
+				_, _ = RunIndexRefresh(context.Background(), repo.Dir, nil, tc.args...)
 			} else {
 				_, _ = Run(context.Background(), repo.Dir, tc.args...)
 			}
@@ -121,7 +121,7 @@ func TestRunNeverExecutesNestedRepositoryPrograms(t *testing.T) {
 						sub.Reset(t)
 						sub.Dirty(t)
 						if tc.refresh {
-							_, _ = RunIndexRefresh(context.Background(), dir, tc.args...)
+							_, _ = RunIndexRefresh(context.Background(), dir, nil, tc.args...)
 						} else {
 							_, _ = Run(context.Background(), dir, tc.args...)
 						}
